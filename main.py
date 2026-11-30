@@ -13,7 +13,7 @@ import pygame
 from game.contracts import Direction, GameStatus
 from game.game import Game
 from opponent.ai import decide_move
-from ui.ui import FPS, UI, UIAction
+from ui import FPS, UI, UIAction
 
 BOARD_WIDTH = 20
 BOARD_HEIGHT = 20
