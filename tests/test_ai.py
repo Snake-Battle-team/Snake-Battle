@@ -13,6 +13,7 @@ import unittest
 from game.board import Board
 from game.contracts import Direction, GameStatus
 from game.food import Food
+from game.game import Game
 from game.game_state import GameState
 from game.snake import Snake
 from opponent.ai import decide_move, direction_between
@@ -120,6 +121,51 @@ class DecideMoveTests(unittest.TestCase):
         decide_move(state)
 
         self.assertEqual(snapshot(), before)
+
+
+class AiGameIntegrationTests(unittest.TestCase):
+    """Check the AI decisions together with Game.step on a 6x5 board."""
+
+    def setUp(self) -> None:
+        """Create a running match with the default starting snakes."""
+        self.game = Game(6, 5)
+        self.game.start()
+
+    def test_ai_chooses_again_when_the_food_changes(self) -> None:
+        """Go up toward the first food, then turn left toward a new one."""
+        self.game.state.foods = [Food((4, 1))]
+        first = decide_move(self.game.state)
+        self.game.step(Direction.RIGHT, first)
+
+        self.game.state.foods = [Food((1, 3))]
+        second = decide_move(self.game.state)
+
+        self.assertEqual(first, Direction.UP)
+        self.assertEqual(second, Direction.LEFT)
+
+    def test_ai_chooses_again_when_an_obstacle_appears(self) -> None:
+        """Detour to the left once the player's body blocks the way up."""
+        self.game.state.foods = [Food((4, 1))]
+        first = decide_move(self.game.state)
+        self.game.step(Direction.RIGHT, first)
+
+        self.game.state.foods = [Food((4, 1))]
+        self.game.state.player.body = [(4, 2), (5, 2)]
+        second = decide_move(self.game.state)
+
+        self.assertEqual(first, Direction.UP)
+        self.assertEqual(second, Direction.LEFT)
+
+    def test_ai_reaches_and_eats_the_food(self) -> None:
+        """Follow the decisions for three turns until the food is eaten."""
+        for _ in range(3):
+            self.game.state.foods = [Food((4, 1))]
+            direction = decide_move(self.game.state)
+            self.game.step(Direction.RIGHT, direction)
+
+        self.assertEqual(self.game.state.AI.score, 1)
+        self.assertEqual(len(self.game.state.AI.body), 3)
+        self.assertEqual(self.game.state.status, GameStatus.RUNNING)
 
 
 if __name__ == "__main__":
