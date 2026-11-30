@@ -16,13 +16,11 @@ from enum import Enum
 
 import pygame
 
-from game.contracts import Direction, GameStatus
+from game import Direction, GameStatus
 
 # Imported only for type hints, so the UI has no runtime dependency on the game logic layer.
 if TYPE_CHECKING:
-    from game.food import Food
-    from game.game_state import GameState
-    from game.snake import Snake
+    from game import Food, GameState, Snake
 
 Color = tuple[int, int, int]
 

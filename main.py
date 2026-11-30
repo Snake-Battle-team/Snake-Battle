@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import pygame
 
-from game.contracts import Direction, GameStatus
-from game.game import Game
+from game import Direction, GameStatus, Game
 from opponent.ai import decide_move
 from ui import FPS, UI, UIAction
 

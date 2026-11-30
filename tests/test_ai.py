@@ -10,12 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.board import Board
-from game.contracts import Direction, GameStatus
-from game.food import Food
-from game.game import Game
-from game.game_state import GameState
-from game.snake import Snake
+from game import Board, Direction, GameStatus, Food, Game, GameState, Snake
 from opponent.ai import decide_move, direction_between
 from opponent.fallback import choose_fallback_move
 

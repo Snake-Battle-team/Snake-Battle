@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 from typing import Optional
 
-from game.contracts import Direction
-from game.game_state import GameState
+from game import Direction, GameState
 
 
 def choose_fallback_move(state: GameState) -> Optional[Direction]:

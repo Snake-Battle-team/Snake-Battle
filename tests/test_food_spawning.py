@@ -10,12 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.board import Board
-from game.contracts import Direction
-from game.food_spawning import replenish_food
-from game.game_state import GameState
-from game.snake import Snake
-from game.food import Food
+from game import Board, Direction, GameState, Snake, Food, replenish_food
 
 
 class FoodSpawningTests(unittest.TestCase):

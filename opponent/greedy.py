@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 from typing import Optional
 
-from game.contracts import Position
-from game.game_state import GameState
+from game import Position, GameState
 from opponent.bfs import find_shortest_path
 
 

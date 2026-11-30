@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 from typing import Optional
 
-from game.board import Board
-from game.contracts import Direction, Position
+from game import Board, Direction, Position
 from opponent.queue import Queue
 
 

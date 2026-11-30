@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.contracts import GameStatus
-from game.game import Game
+from game import Game, GameStatus
 
 
 class GameLifecycleTests(unittest.TestCase):

@@ -10,11 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.board import Board
-from game.contracts import Direction, GameStatus
-from game.food import Food
-from game.game_state import GameState
-from game.snake import Snake
+from game import Board, Direction, GameStatus, Food, GameState, Snake
 
 
 class GameStateTests(unittest.TestCase):

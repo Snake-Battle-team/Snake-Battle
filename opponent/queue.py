@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from game.contracts import Position
+from game import Position
 
 
 @dataclass

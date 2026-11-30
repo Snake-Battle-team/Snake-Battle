@@ -10,9 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.contracts import Direction, GameStatus
-from game.food import Food
-from game.game import Game
+from game import Direction, GameStatus, Food, Game
 
 
 class GameStepTests(unittest.TestCase):

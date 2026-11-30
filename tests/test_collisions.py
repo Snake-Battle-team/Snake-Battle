@@ -10,9 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.board import Board
-from game.collisions import resolve_collisions
-from game.contracts import GameStatus
+from game import Board, GameStatus, resolve_collisions
 
 
 class CollisionTests(unittest.TestCase):

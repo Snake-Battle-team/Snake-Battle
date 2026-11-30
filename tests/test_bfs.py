@@ -10,7 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.board import Board
+from game import Board
 from opponent.bfs import find_shortest_path
 
 

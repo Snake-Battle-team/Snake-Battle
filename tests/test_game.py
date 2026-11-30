@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from game.contracts import Direction
-from game.snake import Snake
+from game import Direction, Snake
 
 
 class SnakeMovementTests(unittest.TestCase):

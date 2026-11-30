@@ -10,8 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 from typing import Optional
 
-from game.contracts import Direction, Position
-from game.game_state import GameState
+from game import Direction, Position, GameState
 from opponent.fallback import choose_fallback_move
 from opponent.greedy import select_food_path
 
