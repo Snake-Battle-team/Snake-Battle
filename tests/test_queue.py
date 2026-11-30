@@ -10,7 +10,7 @@ Suhayl Mariana Barrantes Alvarado
 
 import unittest
 
-from opponent.queue import Queue
+from opponent import Queue
 
 
 class QueueTests(unittest.TestCase):

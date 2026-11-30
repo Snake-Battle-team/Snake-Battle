@@ -11,7 +11,7 @@ Suhayl Mariana Barrantes Alvarado
 import unittest
 
 from game import Board, Direction, GameState, Snake
-from opponent.fallback import choose_fallback_move
+from opponent import choose_fallback_move
 
 
 class FallbackMoveTests(unittest.TestCase):

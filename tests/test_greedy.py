@@ -11,7 +11,7 @@ Suhayl Mariana Barrantes Alvarado
 import unittest
 
 from game import Board, Direction, Food, GameState, Snake
-from opponent.greedy import select_food_path
+from opponent import select_food_path
 
 
 class GreedyFoodSelectionTests(unittest.TestCase):

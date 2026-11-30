@@ -11,8 +11,7 @@ Suhayl Mariana Barrantes Alvarado
 import unittest
 
 from game import Board
-from opponent.bfs import find_shortest_path
-
+from opponent import find_shortest_path
 
 class BreadthFirstSearchTests(unittest.TestCase):
     """Check shortest paths on a board with occupied cells."""

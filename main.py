@@ -11,7 +11,7 @@ Suhayl Mariana Barrantes Alvarado
 import pygame
 
 from game import Direction, GameStatus, Game
-from opponent.ai import decide_move
+from opponent import decide_move
 from ui import FPS, UI, UIAction
 
 BOARD_WIDTH = 20

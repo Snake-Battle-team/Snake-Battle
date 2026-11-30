@@ -11,8 +11,7 @@ Suhayl Mariana Barrantes Alvarado
 import unittest
 
 from game import Board, Direction, GameStatus, Food, Game, GameState, Snake
-from opponent.ai import decide_move, direction_between
-from opponent.fallback import choose_fallback_move
+from opponent import decide_move, direction_between, choose_fallback_move
 
 
 class DirectionBetweenTests(unittest.TestCase):
