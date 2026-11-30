@@ -53,6 +53,14 @@ def main() -> None:
                 game.restart()
                 player_direction = game.state.player.direction
 
+            if game.state.status == GameStatus.RUNNING and ui.step_due():
+                ai_direction = decide_move(game.state)
+
+                if ai_direction is None:
+                    ai_direction = game.state.AI.direction
+
+                game.step(player_direction, ai_direction)
+
             ui.draw(game.state)
             ui.clock.tick(FPS)
     finally:
