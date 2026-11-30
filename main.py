@@ -34,6 +34,25 @@ def main() -> None:
                 running = False
                 continue
 
+            if player_input.direction is not None:
+                player_direction = Direction(player_input.direction)
+
+            action = player_input.action
+
+            if player_input.toggle_pause or action == UIAction.PAUSE:
+                if game.state.status == GameStatus.RUNNING:
+                    game.pause()
+                elif game.state.status == GameStatus.PAUSE:
+                    game.resume()
+            elif action == UIAction.START:
+                game.start()
+                player_direction = game.state.player.direction
+            elif action == UIAction.RESUME:
+                game.resume()
+            elif action == UIAction.RESTART:
+                game.restart()
+                player_direction = game.state.player.direction
+
             ui.draw(game.state)
             ui.clock.tick(FPS)
     finally:
