@@ -52,3 +52,51 @@ class FallbackMoveTests(unittest.TestCase):
         )
 
         self.assertEqual(choose_fallback_move(state), Direction.LEFT)
+
+    def test_skips_directions_that_leave_the_board(self) -> None:
+        """Do not choose up when the head is on the top row."""
+        state = GameState(
+            board=Board(3, 3),
+            player=Snake([(2, 2)], Direction.LEFT),
+            AI=Snake([(1, 0), (1, 1)], Direction.UP),
+            foods=[],
+        )
+
+        self.assertEqual(choose_fallback_move(state), Direction.LEFT)
+
+    def test_avoids_its_own_body(self) -> None:
+        """Skip a free-looking cell that belongs to the AI's own body."""
+        state = GameState(
+            board=Board(3, 3),
+            player=Snake([(1, 0)], Direction.RIGHT),
+            AI=Snake([(1, 1), (1, 2), (0, 2), (0, 1)], Direction.UP),
+            foods=[],
+        )
+
+        self.assertEqual(choose_fallback_move(state), Direction.RIGHT)
+
+    def test_never_chooses_the_reverse_direction(self) -> None:
+        """Return None when the only free cell is straight behind the head."""
+        state = GameState(
+            board=Board(3, 3),
+            player=Snake([(0, 1), (0, 0), (1, 0), (2, 0), (2, 1)], Direction.DOWN),
+            AI=Snake([(1, 1)], Direction.UP),
+            foods=[],
+        )
+
+        self.assertIsNone(choose_fallback_move(state))
+
+    def test_returns_none_when_the_snake_is_trapped(self) -> None:
+        """Return None when every neighbor is outside, occupied or reverse."""
+        state = GameState(
+            board=Board(3, 3),
+            player=Snake([(1, 0)], Direction.LEFT),
+            AI=Snake([(0, 0), (0, 1)], Direction.UP),
+            foods=[],
+        )
+
+        self.assertIsNone(choose_fallback_move(state))
+
+
+if __name__ == "__main__":
+    unittest.main()
