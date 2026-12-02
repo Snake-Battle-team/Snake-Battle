@@ -88,6 +88,10 @@ Snake-Battle/
 ├── ui.py
 ├── test.py
 ├── docs/
+│   └── Final Report Snake Battle.pdf
+│   └── FinalDeliverySlides Snake Battle.pdf
+│   └── Paper Snake Battle.pdf
+│   └── Poster Snake Battle.pdf
 │   └── checkpoint-week-8.pdf
 ├── README.md
 ├── LICENSE
